@@ -28,7 +28,7 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MSP Orlando. Booth 801. Stack Check" },
+      { title: "MSP Orlando (booth 801)" },
       {
         name: "description",
         content:
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "MSP Orlando. Booth 801. Stack Check",
+        content: "MSP Orlando (booth 801)",
       },
       {
         property: "og:description",
@@ -189,7 +189,7 @@ function Hero({ onStart }: { onStart: () => void }) {
   return (
     <div className="animate-step-in flex flex-1 flex-col justify-center py-10">
       <p className="mb-4 font-mono text-xs uppercase tracking-widest text-primary">
-        MSP Orlando. Booth 801
+        MSP Orlando (booth 801)
       </p>
       <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
         Stack Check

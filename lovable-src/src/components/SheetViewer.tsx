@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 export type SheetId = "hybrid" | "tco";
 
@@ -55,12 +56,17 @@ export function SheetViewer({
   onClose: () => void;
 }) {
   const sheet = SHEETS[id];
+  const [mounted, setMounted] = useState(false);
   const [scale, setScale] = useState(1);
   const [tx, setTx] = useState(0);
   const [ty, setTy] = useState(0);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ dist: number; scale: number } | null>(null);
   const drag = useRef<{ x: number; y: number; tx: number; ty: number } | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -120,20 +126,38 @@ export function SheetViewer({
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 bg-black">
-      <div className="absolute left-0 right-0 top-0 z-10 flex items-center justify-between px-4 py-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-white/80">{sheet.title}</p>
+  if (!mounted || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={sheet.title}
+      className="fixed inset-0 z-[200] bg-black"
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        width: "100vw",
+        height: "100dvh",
+      }}
+    >
+      <div className="absolute left-0 right-0 top-0 z-10 flex items-center justify-between gap-3 px-3 py-3">
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg bg-white px-4 py-2 text-sm font-bold text-black"
+          className="inline-flex h-14 min-w-28 items-center justify-center rounded-xl bg-primary px-6 text-lg font-bold text-primary-foreground"
         >
-          Close
+          Back
         </button>
+        <p className="font-mono text-xs uppercase tracking-widest text-white/80">
+          {sheet.title}
+        </p>
       </div>
       <div
-        className="flex h-full w-full touch-none items-center justify-center overflow-hidden"
+        className="absolute inset-x-0 bottom-0 top-16 touch-none overflow-hidden"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endPointer}
@@ -144,13 +168,23 @@ export function SheetViewer({
           src={sheet.src}
           alt={sheet.title}
           draggable={false}
-          className="max-h-full max-w-full select-none object-contain"
-          style={{ transform: `translate(${tx}px, ${ty}px) scale(${scale})` }}
+          className="select-none"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            objectPosition: "center",
+            transform: `translate(${tx}px, ${ty}px) scale(${scale})`,
+            transformOrigin: "center center",
+          }}
         />
       </div>
-      <p className="pointer-events-none absolute bottom-4 left-0 right-0 text-center font-mono text-[11px] text-white/70">
-        Pinch or scroll to zoom. Drag to pan. Close when done.
+      <p className="pointer-events-none absolute bottom-3 left-0 right-0 text-center font-mono text-[11px] text-white/70">
+        Pinch or scroll to zoom. Drag to pan.
       </p>
-    </div>
+    </div>,
+    document.body,
   );
 }
