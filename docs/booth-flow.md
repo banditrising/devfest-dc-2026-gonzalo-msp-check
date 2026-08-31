@@ -35,6 +35,13 @@ For the email Gonzalo sends after the booth. Do this on your own time.
 - If the bill looks like the sample stack, you may show $4,086 vs $2,055 labeled as that stack, not theirs.
 - CTA: Gonzalo will send the quote.
 
+## Quiet KB locks (not a brochure)
+
+- Resell: one muted line. Invoice Reference field is their customer's name. One invoice per sales entity.
+- Stopped Public Cloud instances still bill until deleted. That is a leak line.
+- The only 50% on the booth card is the TCO one-pager (AWS $4,086 vs Leaseweb $2,055). Do not stack Savings Plans or invent 40-80% logos.
+- Traffic leak: Dedicated is IN+OUT. Public Cloud is egress only plus a 1 TB pool. Interconnect between their servers does not count toward bandwidth. Not a how-to.
+
 ## Proof data
 
 `data/proof-cases.json` and `lovable-src/src/data/proof-cases.ts`.

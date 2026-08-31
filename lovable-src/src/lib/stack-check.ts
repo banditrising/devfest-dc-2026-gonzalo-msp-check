@@ -72,9 +72,9 @@ export const ANSWER_HELPERS: Partial<Record<keyof Answers, Record<string, string
   },
   pain: {
     "The cloud bill":
-      "Always-on on the hyperscaler is how a box that stopped still bills.",
+      "Stopped Public Cloud instances still bill until you delete them.",
     "Egress / outbound traffic":
-      "You sold traffic IN and OUT. They metered egress only. That is how a good month still loses money.",
+      "Dedicated is IN+OUT. Public Cloud is egress only, plus a 1 TB pool. Interconnect between their own servers does not count toward bandwidth.",
     "GPU availability or cost":
       "If you cannot split training from inference, you cannot price the hour.",
     "VMware licensing":
@@ -253,9 +253,9 @@ export function getMoneyLines(a: Answers): MoneyLines {
   }
   if (egress) {
     return {
-      leak: "Egress you cannot name",
-      why: "Customer traffic is IN and OUT. The hyperscaler meter is egress only. If you cannot say which client blew it, you ate it.",
-      cleaner: "Know the unit you sell before you buy the unit they bill.",
+    leak: "Egress you cannot name",
+    why: "Dedicated is IN+OUT. Public Cloud is egress only, plus a 1 TB pool. Interconnect between their own servers does not count toward bandwidth. The leak is selling IN+OUT and buying egress only.",
+    cleaner: "Know the unit you sell before you buy the unit they bill.",
     };
   }
   if (vmware) {
@@ -288,10 +288,13 @@ export function getMoneyLines(a: Answers): MoneyLines {
   }
   return {
     leak: "Always-on parked on the hyperscaler",
-    why: "Boxes that never sleep, and a few that already stopped, are still billing on the high-cost side. That is the quiet leak. Not the one big surprise line.",
+    why: "Boxes that never sleep sit on the high-cost side. Stopped Public Cloud instances still bill until you delete them. That is the quiet leak. Not the one big surprise line.",
     cleaner: "Always-on goes left. Peak stays elastic. Hyperscalers keep what actually needs them.",
   };
 }
+
+export const RESELL_LINE =
+  "If you resell, the invoice Reference field is your customer's name. One invoice per sales entity.";
 
 export const PLACEMENT_BEAT = {
   title: "Where it belongs",

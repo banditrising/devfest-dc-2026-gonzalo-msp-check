@@ -116,8 +116,9 @@ function YourBill() {
         Drop last month's bill. On your own time.
       </h1>
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-        This is a first pass so Gonzalo can send a real quote. Not a binding
-        price. We pull monthly total, provider if it is obvious, and category
+            This is a first pass so Gonzalo can send a real quote. Not a binding
+            price. If you resell, the invoice Reference field is your customer's
+            name. One invoice per sales entity. We pull monthly total, provider if it is obvious, and category
         totals. Lines we do not know get NEED MANUAL QUOTE. Nobody invents a
         Leaseweb number from a mystery invoice.
       </p>

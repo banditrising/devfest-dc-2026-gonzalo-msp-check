@@ -165,6 +165,8 @@ export const FIVE_SERVER_STACK: ProofCase = {
       },
     ],
   },
+  // Only published 50% on the booth card. Do not stack Savings Plans
+  // (1 month 10% off hourly, longer terms add more) on top of this.
   savingsMonthlyUsd: 2031,
   savingsApproxPct: 50,
   biggestLeaks: [
