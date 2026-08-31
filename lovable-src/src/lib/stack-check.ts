@@ -15,22 +15,9 @@ export interface Question {
 
 export const QUESTIONS: Question[] = [
   {
-    key: "role",
-    title: "What do you actually run?",
-    options: ["MSP", "Hosting", "SaaS", "AI / ML", "Internal IT", "Something else"],
-  },
-  {
     key: "location",
     title: "Where does most of it live right now?",
-    options: [
-      "AWS",
-      "Azure",
-      "GCP",
-      "Private cloud",
-      "Colo",
-      "Dedicated",
-      "Hybrid / more than one",
-    ],
+    options: ["AWS", "Azure", "GCP", "colo or dedicated", "mix"],
   },
   {
     key: "pain",
@@ -39,60 +26,63 @@ export const QUESTIONS: Question[] = [
       "The cloud bill",
       "Egress / outbound traffic",
       "VMware licensing",
-      "Storage cost or speed",
       "GPU availability or cost",
-      "Vendor lock-in",
       "Backup / DR",
-      "Support that goes nowhere",
-    ],
-  },
-  {
-    key: "unpredictableCost",
-    title: "Which cost is the hardest to predict?",
-    options: ["Compute", "Bandwidth", "Storage", "Licensing", "GPUs"],
-  },
-  {
-    key: "goal",
-    title: "If the next 12 months go the way you want, what changes?",
-    options: [
-      "Move some workloads off a hyperscaler",
-      "Add a second provider",
-      "Look at a VMware alternative",
-      "Add GPU",
-      "Fix backup / DR",
-      "Go more hybrid",
     ],
   },
 ];
 
 export const ANSWER_HELPERS: Partial<Record<keyof Answers, Record<string, string>>> = {
-  role: {
-    "AI / ML":
-      "If you do not know the model or whether the hour was training or inference, you are guessing the invoice.",
+  location: {
+    AWS: "Always-on on AWS is the quiet leak. Burst belongs there. Boxes that never sleep do not.",
+    Azure:
+      "Same trap. Steady boxes sit on the expensive side because moving them feels like next year.",
+    GCP: "Same bill shape. The leak is parking always-on next to the burst.",
+    "colo or dedicated":
+      "Fixed box, IN+OUT traffic. That is the left side of the map.",
+    mix: "Hybrid only works if you can say which workload sits where.",
   },
   pain: {
     "The cloud bill":
       "Stopped Public Cloud instances still bill until you delete them.",
     "Egress / outbound traffic":
       "Dedicated is IN+OUT. Public Cloud is egress only, plus a 1 TB pool. Interconnect between their own servers does not count toward bandwidth.",
-    "GPU availability or cost":
-      "If you cannot split training from inference, you cannot price the hour.",
     "VMware licensing":
       "The license conversation and the what do we run next conversation are two different problems.",
-  },
-  unpredictableCost: {
-    Bandwidth:
-      "If you cannot name the egress, you cannot name the margin.",
-    Compute:
-      "Always-on parked on the high-cost side is usually the quiet leak.",
-  },
-  goal: {
-    "Look at a VMware alternative":
-      "The license conversation and the what do we run next conversation are two different problems.",
-    "Go more hybrid":
-      "Hyperscalers stay for what actually needs them. Cloud Connect is the private path so that traffic is not sitting on the public egress meter.",
+    "GPU availability or cost":
+      "If you cannot split training from inference, you cannot price the hour.",
+    "Backup / DR":
+      "You are paying for copies. Recovery is the product. Most people have not timed a restore.",
   },
 };
+
+export function fillDerivedAnswers(a: Answers): Answers {
+  const next: Answers = { ...a, role: a.role || "MSP" };
+  if (a.pain === "Egress / outbound traffic") {
+    next.unpredictableCost = "Bandwidth";
+  } else if (a.pain === "VMware licensing") {
+    next.unpredictableCost = "Licensing";
+    next.goal = "Look at a VMware alternative";
+  } else if (a.pain === "GPU availability or cost") {
+    next.unpredictableCost = "GPUs";
+    next.goal = "Add GPU";
+  } else if (a.pain === "Backup / DR") {
+    next.unpredictableCost = "Storage";
+    next.goal = "Fix backup / DR";
+  } else if (a.pain === "The cloud bill") {
+    next.unpredictableCost = "Compute";
+    next.goal = "Move some workloads off a hyperscaler";
+  }
+  return next;
+}
+
+export function shouldAskBranch(a: Partial<Answers>): boolean {
+  return (
+    a.pain === "Egress / outbound traffic" ||
+    a.pain === "VMware licensing" ||
+    a.pain === "GPU availability or cost"
+  );
+}
 
 export interface BranchQuestion {
   title: string;
@@ -100,17 +90,7 @@ export interface BranchQuestion {
 }
 
 export function getBranchQuestion(a: Partial<Answers>): BranchQuestion {
-  const isMsp = a.role === "MSP";
-  const isEgress = a.pain === "Egress / outbound traffic";
-  const isVmware =
-    a.pain === "VMware licensing" || a.goal === "Look at a VMware alternative";
-  const isGpu =
-    a.role === "AI / ML" ||
-    a.pain === "GPU availability or cost" ||
-    a.unpredictableCost === "GPUs" ||
-    a.goal === "Add GPU";
-
-  if (isMsp && isEgress) {
+  if (a.pain === "Egress / outbound traffic") {
     return {
       title: "When egress spikes, what happens to that cost?",
       options: [
@@ -120,7 +100,7 @@ export function getBranchQuestion(a: Partial<Answers>): BranchQuestion {
       ],
     };
   }
-  if (isVmware) {
+  if (a.pain === "VMware licensing") {
     return {
       title: "What's the VMware question on your desk?",
       options: [
@@ -131,16 +111,13 @@ export function getBranchQuestion(a: Partial<Answers>): BranchQuestion {
       ],
     };
   }
-  if (isGpu) {
+  if (a.pain === "GPU availability or cost") {
     return {
       title: "Where does GPU demand show up for you?",
       options: ["Training", "Inference", "Both", "None yet, but it is coming"],
     };
   }
-  return {
-    title: "How many workloads are you juggling?",
-    options: ["Under 50", "50 to 200", "200+"],
-  };
+  return { title: "", options: [] };
 }
 
 export type Archetype =
@@ -192,25 +169,35 @@ export function getResult(a: Answers): Result {
     archetype = "margin-squeeze";
   }
 
-  const where = a.location === "Hybrid / more than one" ? "more than one cloud" : a.location;
-  const roleLabel = a.role === "Something else" ? "your own stack" : `an ${a.role} shop`;
+  const where =
+    a.location === "mix" || a.location === "Hybrid / more than one"
+      ? "more than one cloud"
+      : a.location;
 
   const bodies: Record<Archetype, { title: string; body: string }> = {
     "margin-squeeze": {
       title: "Margin squeeze",
-      body: `You run ${roleLabel} on ${where}. ${a.pain} is the thing on the invoice you keep opening twice. The cost you cannot predict is ${a.unpredictableCost.toLowerCase()}. That usually means you sold a fixed number and bought a variable one. The squeeze is rarely one giant line. It is a pile of small leaks between what you pay and what you charge.`,
+      body: `Most of it lives on ${where}. ${a.pain} is the thing on the invoice you keep opening twice.${
+        a.pain === "Egress / outbound traffic" && a.branchAnswer
+          ? ` When it spikes, ${a.branchAnswer.toLowerCase()}.`
+          : ""
+      } That usually means you sold a fixed number and bought a variable one. The squeeze is rarely one giant line. It is a pile of small leaks between what you pay and what you charge.`,
     },
     "vmware-fork": {
       title: "VMware fork in the road",
-      body: `You are on ${where.toLowerCase()} and VMware is the pain on the table. Your read: ${a.branchAnswer.toLowerCase()}. The renewal is a number you can fight. The harder question is whether the platform you renew is the one you want in three years. Split those before you sign.`,
+      body: `You are on ${where.toLowerCase()} and VMware is the pain on the table.${
+        a.branchAnswer ? ` Your read: ${a.branchAnswer.toLowerCase()}.` : ""
+      } The renewal is a number you can fight. The harder question is whether the platform you renew is the one you want in three years. Split those before you sign.`,
     },
     "gpu-gap": {
       title: "GPU gap",
-      body: `GPU is the friction. ${a.branchAnswer} is what you said is driving demand. The trap is buying capacity shaped for one job and living with it for the other. Training and inference want different economics. If you cannot name the model, you are guessing the hour.`,
+      body: `GPU is the friction on ${where}.${
+        a.branchAnswer ? ` ${a.branchAnswer} is what you said is driving demand.` : ""
+      } The trap is buying capacity shaped for one job and living with it for the other. Training and inference want different economics. If you cannot name the model, you are guessing the hour.`,
     },
     "one-cloud": {
       title: "One cloud, one throat",
-      body: `Most of the stack lives on ${where}, and lock-in is the thing hurting. One provider holds the workloads, the pricing, and the exit. Every renewal is a conversation you cannot walk away from. The way out is usually not a full migration. Make one always-on workload portable enough that you have a real alternative.`,
+      body: `Most of the stack lives on ${where}. One provider holds the workloads, the pricing, and the exit. Every renewal is a conversation you cannot walk away from. The way out is usually not a full migration. Make one always-on workload portable enough that you have a real alternative.`,
     },
     "dr-gap": {
       title: "DR gap",

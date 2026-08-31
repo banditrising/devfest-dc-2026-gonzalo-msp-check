@@ -41,6 +41,46 @@ if (!booth.includes("MSP Orlando")) {
   failed = true;
 }
 
+const logic = readFileSync(join(root, "src/lib/stack-check.ts"), "utf8");
+if (logic.includes("What do you actually run?")) {
+  console.error("walk still asks What do you actually run");
+  failed = true;
+}
+if (logic.includes("Which cost is the hardest to predict?")) {
+  console.error("walk still has a predict-cost screen");
+  failed = true;
+}
+if (logic.includes("If the next 12 months go the way you want")) {
+  console.error("walk still has a 12-month screen");
+  failed = true;
+}
+if (logic.includes("How many workloads are you juggling?")) {
+  console.error("walk still has a workload-count screen");
+  failed = true;
+}
+if (!logic.includes("colo or dedicated") || !logic.includes('"mix"')) {
+  console.error("location chips must be AWS Azure GCP colo or dedicated mix");
+  failed = true;
+}
+for (const helper of [
+  "Always-on on AWS is the quiet leak",
+  "Stopped Public Cloud instances still bill until you delete them",
+  "If you cannot split training from inference",
+]) {
+  if (!logic.includes(helper)) {
+    console.error(`missing chip helper: ${helper}`);
+    failed = true;
+  }
+}
+if (!logic.includes("shouldAskBranch") || !logic.includes("fillDerivedAnswers")) {
+  console.error("walk must derive leftover fields and skip the unearned branch");
+  failed = true;
+}
+if (!booth.includes("The leak") || !booth.includes("ProofStrip") || !booth.includes("Book 15 min")) {
+  console.error("last screen was stripped. It must still teach then Book");
+  failed = true;
+}
+
 const hero = booth;
 const heroFn = hero.slice(hero.indexOf("function Hero"), hero.indexOf("function QuestionScreen"));
 for (const bad of [

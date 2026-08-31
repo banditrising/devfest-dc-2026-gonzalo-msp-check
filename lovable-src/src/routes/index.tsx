@@ -11,6 +11,8 @@ import {
 import {
   QUESTIONS,
   ANSWER_HELPERS,
+  fillDerivedAnswers,
+  shouldAskBranch,
   getBranchQuestion,
   getResult,
   getMoneyLines,
@@ -55,7 +57,7 @@ type Step =
   | { kind: "last" };
 
 const EMPTY: Answers = {
-  role: "",
+  role: "MSP",
   location: "",
   pain: "",
   unpredictableCost: "",
@@ -78,23 +80,37 @@ function StackCheck() {
     [step.kind, answers],
   );
 
-  const pick = (key: keyof Answers, value: string, index: number) => {
-    const next = { ...answers, [key]: value };
+  const pick = (key: keyof Answers, value: string) => {
+    const next = fillDerivedAnswers({ ...answers, role: "MSP", [key]: value });
     setAnswers(next);
-    setStep(index < 5 ? { kind: "question", index: index + 1 } : { kind: "last" });
+    if (key === "location") {
+      setStep({ kind: "question", index: 1 });
+      return;
+    }
+    if (key === "pain") {
+      setStep(shouldAskBranch(next) ? { kind: "question", index: 2 } : { kind: "last" });
+      return;
+    }
+    setStep({ kind: "last" });
   };
 
   const back = () => {
-    if (step.kind === "question" && step.index > 0) {
-      setStep({ kind: "question", index: step.index - 1 });
-    } else if (step.kind === "question" && step.index === 0) {
+    if (step.kind === "question" && step.index === 2) {
+      setStep({ kind: "question", index: 1 });
+    } else if (step.kind === "question" && step.index === 1) {
+      setStep({ kind: "question", index: 0 });
+    } else if (step.kind === "question") {
       setStep({ kind: "hero" });
     } else if (step.kind === "last") {
-      setStep({ kind: "question", index: 5 });
+      setStep(
+        shouldAskBranch(answers)
+          ? { kind: "question", index: 2 }
+          : { kind: "question", index: 1 },
+      );
     }
   };
 
-  const questionCount = 6;
+  const questionCount = shouldAskBranch(answers) ? 3 : 2;
   const answeredCount =
     step.kind === "question" ? step.index : step.kind === "hero" ? 0 : questionCount;
 
@@ -108,24 +124,24 @@ function StackCheck() {
         <Hero onStart={() => setStep({ kind: "question", index: 0 })} />
       )}
 
-      {step.kind === "question" && step.index < 5 && (
+      {step.kind === "question" && step.index < 2 && (
         <QuestionScreen
           key={step.index}
           title={QUESTIONS[step.index]!.title}
           options={QUESTIONS[step.index]!.options}
           selected={answers[QUESTIONS[step.index]!.key]}
           optionHelpers={ANSWER_HELPERS[QUESTIONS[step.index]!.key]}
-          onPick={(v) => pick(QUESTIONS[step.index]!.key, v, step.index)}
+          onPick={(v) => pick(QUESTIONS[step.index]!.key, v)}
         />
       )}
 
-      {step.kind === "question" && step.index === 5 && (
+      {step.kind === "question" && step.index === 2 && (
         <QuestionScreen
           key="branch"
           title={getBranchQuestion(answers).title}
           options={getBranchQuestion(answers).options}
           selected={answers.branchAnswer}
-          onPick={(v) => pick("branchAnswer", v, 5)}
+          onPick={(v) => pick("branchAnswer", v)}
         />
       )}
 
@@ -327,16 +343,11 @@ function LastScreen({
           Your snapshot
         </p>
         <dl className="flex flex-col gap-2 text-sm">
-          {(
-            [
-              ["Runs", answers.role],
-              ["Lives on", answers.location],
-              ["Hurting", answers.pain],
-              ["Hardest to predict", answers.unpredictableCost],
-              ["12-month move", answers.goal],
-              ["Detail", answers.branchAnswer],
-            ] as const
-          ).map(([k, v]) => (
+          {([
+            ["Lives on", answers.location],
+            ["Hurting", answers.pain],
+            ...(answers.branchAnswer ? [["Detail", answers.branchAnswer]] : []),
+          ] as [string, string][]).map(([k, v]) => (
             <div key={k} className="flex items-baseline justify-between gap-4">
               <dt className="shrink-0 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
                 {k}
