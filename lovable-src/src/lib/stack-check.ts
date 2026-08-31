@@ -296,6 +296,29 @@ export function getMoneyLines(a: Answers): MoneyLines {
 export const RESELL_LINE =
   "If you resell, the invoice Reference field is your customer's name. One invoice per sales entity.";
 
+export const TEACH_BEATS = [
+  {
+    k: "Always-on",
+    v: "Belongs on colo or dedicated. Low compute cost. Left side of the map.",
+  },
+  {
+    k: "Peak",
+    v: "Sits on Leaseweb Public Cloud. Burst stays elastic. Stopped instances still bill until you delete them.",
+  },
+  {
+    k: "Hyperscalers",
+    v: "Stay for what actually needs them, via Cloud Connect. Dedicated is IN+OUT. Public Cloud is egress only.",
+  },
+] as const;
+
+export const WHY_US_LINE =
+  "Why us: dedicated AM, human at the DC. Not a coupon.";
+
+export const KB_URL = "https://kb.leaseweb.com/";
+export const CUSTOMERS_URL = "https://www.leaseweb.com/en/customers";
+export const YOUR_BILL_URL = "https://stack-check.lovable.app/your-bill";
+export const GONZALO_EMAIL = "g.pelaez@us.leaseweb.com";
+
 export const PLACEMENT_BEAT = {
   title: "Where it belongs",
   body: "Always-on and predictable belongs left. Colo, dedicated, low compute cost. Peak and flexible sit on Leaseweb Public Cloud. Private Cloud (VMware, Pinnacle / VCSP) when they need dedicated private. Hyperscalers (AWS, GCP, Azure) stay for what actually needs them, via Cloud Connect on the global private network.",

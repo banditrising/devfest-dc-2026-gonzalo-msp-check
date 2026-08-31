@@ -77,13 +77,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Gonzalo MSP Check. Pressure-test your infrastructure stack" },
+      { title: "MSP Orlando. Booth 801. Stack Check" },
       {
         name: "description",
         content:
           "60 seconds. Six questions. A read on what is actually squeezing your MSP stack.",
       },
-      { property: "og:title", content: "Gonzalo MSP Check" },
+      { property: "og:title", content: "MSP Orlando. Booth 801. Stack Check" },
       {
         property: "og:description",
         content:

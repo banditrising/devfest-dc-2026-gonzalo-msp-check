@@ -26,7 +26,22 @@ for (const file of files) {
   }
 }
 
-const hero = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
+const booth = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
+const sheets = readFileSync(join(root, "src/components/SheetViewer.tsx"), "utf8");
+if (!sheets.includes("Open hybrid map") || !sheets.includes("Open cost comparison")) {
+  console.error("booth last screen missing Open hybrid map / Open cost comparison");
+  failed = true;
+}
+if (!booth.includes("OpenSheetButton") || !booth.includes('id="hybrid"') || !booth.includes('id="tco"')) {
+  console.error("last screen does not mount the two Open sheet buttons");
+  failed = true;
+}
+if (!booth.includes("MSP Orlando")) {
+  console.error("booth must brand MSP Orlando");
+  failed = true;
+}
+
+const hero = booth;
 const heroFn = hero.slice(hero.indexOf("function Hero"), hero.indexOf("function QuestionScreen"));
 for (const bad of [
   "50%",
@@ -41,6 +56,7 @@ for (const bad of [
   "stopped",
   "Reference",
   "Savings",
+  "Gonzalo MSP Check",
 ]) {
   if (heroFn.includes(bad)) {
     console.error(`hero leads with ${bad}`);
@@ -48,7 +64,6 @@ for (const bad of [
   }
 }
 
-const booth = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
 if (booth.includes('type="file"') || booth.includes("type='file'")) {
   console.error("booth path has a file input");
   failed = true;

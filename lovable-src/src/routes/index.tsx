@@ -1,8 +1,13 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatUsd, getProofCase } from "@/data/proof-cases";
+import {
+  OpenSheetButton,
+  SheetViewer,
+  type SheetId,
+} from "@/components/SheetViewer";
 import {
   QUESTIONS,
   ANSWER_HELPERS,
@@ -23,7 +28,7 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Gonzalo MSP Check. Pressure-test your infrastructure stack" },
+      { title: "MSP Orlando. Booth 801. Stack Check" },
       {
         name: "description",
         content:
@@ -31,7 +36,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "Gonzalo MSP Check. Pressure-test your infrastructure stack",
+        content: "MSP Orlando. Booth 801. Stack Check",
       },
       {
         property: "og:description",
@@ -62,6 +67,7 @@ const EMPTY: Answers = {
 function StackCheck() {
   const [step, setStep] = useState<Step>({ kind: "hero" });
   const [answers, setAnswers] = useState<Answers>(EMPTY);
+  const [sheet, setSheet] = useState<SheetId | null>(null);
 
   const result: Result | null = useMemo(
     () => (step.kind === "last" ? getResult(answers) : null),
@@ -125,12 +131,20 @@ function StackCheck() {
       )}
 
       {step.kind === "last" && result && moneyLines && (
-        <LastScreen result={result} answers={answers} moneyLines={moneyLines} onBack={back} />
+        <LastScreen
+          result={result}
+          answers={answers}
+          moneyLines={moneyLines}
+          onBack={back}
+          onOpenSheet={setSheet}
+        />
       )}
+
+      {sheet && <SheetViewer id={sheet} onClose={() => setSheet(null)} />}
 
       <footer className="mt-auto pt-12">
         <p className="font-mono text-[11px] leading-relaxed text-muted-foreground">
-          Gonzalo Pelaez. Dedicated AM, Leaseweb.
+          Gonzalo Pelaez. Leaseweb. Booth 801.
           <br />
           This is a stack check, not a sales deck.
         </p>
@@ -175,10 +189,13 @@ function Hero({ onStart }: { onStart: () => void }) {
   return (
     <div className="animate-step-in flex flex-1 flex-col justify-center py-10">
       <p className="mb-4 font-mono text-xs uppercase tracking-widest text-primary">
-        Gonzalo MSP Check
+        MSP Orlando. Booth 801
+      </p>
+      <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+        Stack Check
       </p>
       <h1 className="text-4xl font-bold leading-[1.1] tracking-tight">
-        Let's pressure-test your infrastructure stack.
+        Where is the bill leaking?
       </h1>
       <p className="mt-6 text-base leading-relaxed text-muted-foreground">
         60 seconds. I will tell you where the bill is leaking. Most MSPs cannot
@@ -250,11 +267,13 @@ function LastScreen({
   answers,
   moneyLines,
   onBack,
+  onOpenSheet,
 }: {
   result: Result;
   answers: Answers;
   moneyLines: MoneyLines;
   onBack: () => void;
+  onOpenSheet: (id: SheetId) => void;
 }) {
   return (
     <div className="animate-step-in">
@@ -288,6 +307,11 @@ function LastScreen({
       </div>
 
       <ProofStrip />
+
+      <div className="mt-4 flex flex-col gap-3">
+        <OpenSheetButton id="hybrid" onOpen={onOpenSheet} />
+        <OpenSheetButton id="tco" onOpen={onOpenSheet} />
+      </div>
 
       <div className="mt-6 rounded-xl border border-border bg-card p-4">
         <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
@@ -433,12 +457,8 @@ function BookForm({ answers, result }: { answers: Answers; result: Result }) {
         <p className="font-mono text-xs uppercase tracking-widest text-primary">Booked</p>
         <h3 className="mt-2 text-2xl font-bold">15 minutes is on the list.</h3>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          If you have last month's invoice, email it after and engineering runs
-          this math on your stack. Or do it on your own time at{" "}
-          <Link to="/your-bill" className="text-foreground underline">
-            /your-bill
-          </Link>
-          .
+          If you have last month's invoice, email it after to
+          g.pelaez@us.leaseweb.com. Do that on your own time, not on this iPad.
         </p>
       </div>
     );

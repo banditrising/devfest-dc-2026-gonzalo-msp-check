@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Leaseweb Public Cloud vs AWS</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap");
+    html, body { margin: 0; }
+    body {
+      width: 1920px;
+      height: 1080px;
+      background: #f4f6f8;
+      color: #10203a;
+      font-family: "Open Sans", sans-serif;
+      box-sizing: border-box;
+      padding: 28px 36px 20px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: Montserrat, sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #0b1f4d;
+    }
+    .wrap { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 22px; }
+    table { width: 100%; border-collapse: collapse; font-size: 16px; }
+    th { text-align: left; padding: 10px 12px; color: #fff; font-family: Montserrat, sans-serif; }
+    td { padding: 7px 12px; border-bottom: 1px solid #e4e7ec; background: #fff; }
+    td.amt { text-align: right; font-weight: 700; white-space: nowrap; }
+    .lsw th { background: #f36c21; }
+    .aws th { background: #0b1f4d; }
+    .total td { font-weight: 800; font-family: Montserrat, sans-serif; }
+    .lsw .total td { background: #ffe7d6; }
+    .aws .total td { background: #d9e4f5; }
+    .blurb {
+      margin: 14px 0;
+      background: #ffe7d6;
+      padding: 12px 14px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .box {
+      background: #f36c21;
+      color: #fff;
+      border-radius: 6px;
+      padding: 18px 16px;
+    }
+    .box h2 { margin: 0 0 12px; font-family: Montserrat, sans-serif; font-size: 20px; }
+    .box p { margin: 6px 0; font-size: 22px; font-weight: 700; }
+    .cta {
+      margin-top: 16px;
+      background: #f36c21;
+      color: #fff;
+      text-align: center;
+      font-family: Montserrat, sans-serif;
+      font-weight: 800;
+      padding: 12px;
+      letter-spacing: 0.03em;
+    }
+    .fine { text-align: center; margin-top: 8px; color: #445; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>LEASEWEB PUBLIC CLOUD vs AWS</h1>
+  <div class="wrap">
+    <div>
+      <table class="lsw">
+        <tr><th>Leaseweb Public Cloud</th><th></th></tr>
+        <tr><td>Admin Server. 1x LSW.M6A.2XLARGE + 2TB local</td><td class="amt">$162 + $58</td></tr>
+        <tr><td>Ad Server. 1x LSW.C6A.2XLARGE + 2TB local</td><td class="amt">$179 + $58</td></tr>
+        <tr><td>Datapipe Server. 1x LSW.R5.XLARGE + 2TB central</td><td class="amt">$90 + $156</td></tr>
+        <tr><td>Users Server. 1x LSW.R6A.2XLARGE + 1TB local</td><td class="amt">$199 + $29</td></tr>
+        <tr><td>Database Server. 1x LSW.M5.XLARGE + 2TB central</td><td class="amt">$73 + $156</td></tr>
+        <tr><td>Bandwidth Transfer Out. 3500GB egress</td><td class="amt">$6</td></tr>
+        <tr><td>Multi-CDN. 25TB</td><td class="amt">$459</td></tr>
+        <tr><td>Backup. Acronis 5TB</td><td class="amt">$430</td></tr>
+        <tr class="total"><td>Total monthly</td><td class="amt">$2,055</td></tr>
+      </table>
+      <div class="blurb">Leaseweb Public Cloud provides a $2,031 savings over AWS (roughly a 50% cost reduction) on this 5-server stack, with room for resource and traffic growth. Mix of local and central storage, plus Multi-CDN.</div>
+      <table class="aws">
+        <tr><th>AWS Cloud Solution</th><th></th></tr>
+        <tr><td>Admin, Ad, and Datapipe. 1x EC2 m6g.2xlarge</td><td class="amt">$674</td></tr>
+        <tr><td>Users Server. 1x EC2 r6g.2xlarge</td><td class="amt">$294</td></tr>
+        <tr><td>Database Server. 1x EC2 m5.xlarge</td><td class="amt">$140</td></tr>
+        <tr><td>Amazon RDS. US East N. Virginia</td><td class="amt">$779</td></tr>
+        <tr><td>S3 Standard. 4.5TB</td><td class="amt">$177</td></tr>
+        <tr><td>Bandwidth Transfer Out. 3500GB egress</td><td class="amt">$337</td></tr>
+        <tr><td>Amazon CloudFront. 15TB Out + 1TB from sources</td><td class="amt">$1,300</td></tr>
+        <tr><td>AWS Support (Business)</td><td class="amt">$385</td></tr>
+        <tr class="total"><td>Total monthly</td><td class="amt">$4,086</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="box">
+        <h2>This stack. Not a slogan.</h2>
+        <p>AWS monthly $4,086</p>
+        <p>Leaseweb monthly $2,055</p>
+        <p>Cost reduction $2,031</p>
+        <p>About 50% on this stack</p>
+      </div>
+    </div>
+  </div>
+  <div class="cta">The 15 minutes is to run this math on your stack.</div>
+  <div class="fine">Contact Gonzalo Pelaez. g.pelaez@us.leaseweb.com. Booth 801, MSP Summit Orlando.</div>
+</body>
+</html>
