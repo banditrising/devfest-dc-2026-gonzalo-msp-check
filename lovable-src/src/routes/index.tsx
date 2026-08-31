@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "60 seconds. Six questions. A read on what is actually squeezing your stack. MSP Summit Orlando, booth 801.",
+          "60 seconds. A read on where the bill is leaking. Then Book 15 min. MSP Summit Orlando, booth 801.",
       },
       {
         property: "og:title",
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "60 seconds. Six questions. A read on what is actually squeezing your stack.",
+          "60 seconds. A read on where the bill is leaking. Then Book 15 min.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -458,7 +458,7 @@ function BookForm({ answers, result }: { answers: Answers; result: Result }) {
 
   return (
     <form onSubmit={submit} className="mt-10">
-      <h3 className="text-2xl font-bold leading-snug tracking-tight">Book 15 min.</h3>
+      <h3 className="text-2xl font-bold leading-snug tracking-tight">Book 15 min</h3>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         You are booking Gonzalo Pelaez, dedicated AM. Next screen is his
         calendar. We already have your stack from the walk.

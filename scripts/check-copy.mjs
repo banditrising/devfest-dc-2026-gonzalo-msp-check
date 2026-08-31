@@ -80,6 +80,36 @@ if (!booth.includes("The leak") || !booth.includes("ProofStrip") || !booth.inclu
   console.error("last screen was stripped. It must still teach then Book");
   failed = true;
 }
+if (!booth.includes("Why it hurts") || !booth.includes("A cleaner month")) {
+  console.error("last screen missing Why it hurts / A cleaner month");
+  failed = true;
+}
+if (!booth.includes("Prefer your phone?")) {
+  console.error("last screen must keep Prefer your phone to /card");
+  failed = true;
+}
+if (!logic.includes("You run most of it on") || !logic.includes("is eating the margin")) {
+  console.error("diagnosis must use location + pain so a stranger can feel it");
+  failed = true;
+}
+if (!logic.includes("You said ${a.branchAnswer.toLowerCase()}")) {
+  console.error("diagnosis must use the one smart branch when they answered it");
+  failed = true;
+}
+if (booth.includes("Six questions")) {
+  console.error("copy still calls the walk six questions");
+  failed = true;
+}
+const rootHead = readFileSync(join(root, "src/routes/__root.tsx"), "utf8");
+if (rootHead.includes("Six questions")) {
+  console.error("root meta still calls the walk six questions");
+  failed = true;
+}
+const flow = readFileSync(join(process.cwd(), "docs/booth-flow.md"), "utf8");
+if (!flow.includes("Do NOT strip the last screen") || !flow.includes("GIVE VALUE and BOOK AN APPOINTMENT")) {
+  console.error("booth-flow lost the last-screen teach-then-book lock");
+  failed = true;
+}
 
 const hero = booth;
 const heroFn = hero.slice(hero.indexOf("function Hero"), hero.indexOf("function QuestionScreen"));

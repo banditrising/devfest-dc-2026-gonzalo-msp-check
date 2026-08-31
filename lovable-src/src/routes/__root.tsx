@@ -81,13 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "60 seconds. Six questions. A read on what is actually squeezing your MSP stack.",
+          "60 seconds. A read on where the bill is leaking. Then Book 15 min.",
       },
       { property: "og:title", content: "Stack Check" },
       {
         property: "og:description",
         content:
-          "60 seconds. Six questions. A read on what is actually squeezing your MSP stack.",
+          "60 seconds. A read on where the bill is leaking. Then Book 15 min.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
