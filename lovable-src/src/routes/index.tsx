@@ -28,7 +28,7 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MSP Orlando (booth 801)" },
+      { title: "Stack Check" },
       {
         name: "description",
         content:
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "MSP Orlando (booth 801)",
+        content: "Stack Check",
       },
       {
         property: "og:description",
