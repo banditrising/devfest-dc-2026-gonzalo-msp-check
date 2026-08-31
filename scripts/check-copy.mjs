@@ -68,6 +68,44 @@ if (booth.includes('type="file"') || booth.includes("type='file'")) {
   console.error("booth path has a file input");
   failed = true;
 }
+if (booth.includes("on the list")) {
+  console.error("Book 15 min still claims they are on the list");
+  failed = true;
+}
+if (!booth.includes("OUTLOOK_BOOK_URL")) {
+  console.error("Book 15 min must open the Outlook Book with me URL");
+  failed = true;
+}
+
+const urls = readFileSync(join(root, "src/lib/stack-check.ts"), "utf8");
+if (!urls.includes("https://www.linkedin.com/in/gonzalorpelaez")) {
+  console.error("missing Gonzalo LinkedIn profile URL");
+  failed = true;
+}
+if (!urls.includes("g.pelaez@us.leaseweb.com")) {
+  console.error("missing Gonzalo email");
+  failed = true;
+}
+if (!urls.includes("outlook.office.com/bookwithme/user/135b74f1610142e2bce41aae8434c21a@us.leaseweb.com")) {
+  console.error("missing exact Outlook Book with me URL");
+  failed = true;
+}
+
+const card = readFileSync(join(root, "src/routes/card.tsx"), "utf8");
+for (const need of [
+  "Connect on LinkedIn",
+  "Email Gonzalo",
+  "Book 15 min",
+  "Run the 60-second stack check",
+  "GONZALO_LINKEDIN",
+  "GONZALO_EMAIL",
+  "OUTLOOK_BOOK_URL",
+]) {
+  if (!card.includes(need)) {
+    console.error(`card missing ${need}`);
+    failed = true;
+  }
+}
 
 const uiFiles = [
   join(root, "src/routes/index.tsx"),

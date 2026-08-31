@@ -318,6 +318,9 @@ export const KB_URL = "https://kb.leaseweb.com/";
 export const CUSTOMERS_URL = "https://www.leaseweb.com/en/customers";
 export const YOUR_BILL_URL = "https://stack-check.lovable.app/your-bill";
 export const GONZALO_EMAIL = "g.pelaez@us.leaseweb.com";
+export const GONZALO_LINKEDIN = "https://www.linkedin.com/in/gonzalorpelaez";
+export const OUTLOOK_BOOK_URL =
+  "https://outlook.office.com/bookwithme/user/135b74f1610142e2bce41aae8434c21a@us.leaseweb.com?anonymous&ismsaljsauthenabled&ep=bwmEmailSignature";
 
 export const PLACEMENT_BEAT = {
   title: "Where it belongs",

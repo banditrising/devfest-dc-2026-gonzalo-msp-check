@@ -16,10 +16,9 @@ import {
   getMoneyLines,
   PLACEMENT_BEAT,
   RESELL_LINE,
-  BOOK_HOST_OPTIONS,
   BOOK_BILL_BANDS,
-  BOOK_WORKLOADS,
   BOOK_WHEN_OPTIONS,
+  OUTLOOK_BOOK_URL,
   type Answers,
   type Result,
   type MoneyLines,
@@ -408,28 +407,25 @@ function ProofStrip() {
 }
 
 function BookForm({ answers, result }: { answers: Answers; result: Result }) {
-  const [host, setHost] = useState("");
   const [billBand, setBillBand] = useState("");
-  const [workload, setWorkload] = useState("");
   const [when, setWhen] = useState("");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
-  const [booked, setBooked] = useState(false);
 
-  const ready = host && billBand && workload && when && name && company && email;
+  const ready = billBand && when && name && company && email;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!ready) {
-      setError("Need host, bill band, workload, when, name, company, and email.");
+      setError("Need bill band, when, name, company, and email.");
       return;
     }
     setSending(true);
     setError("");
-    const qualifier = `host=${host}; bill=${billBand}; workload=${workload}; when=${when}`;
+    const qualifier = `bill=${billBand}; when=${when}`;
     const { error: err } = await supabase.from("stack_check_submissions").insert({
       role: answers.role,
       location: answers.location,
@@ -448,33 +444,18 @@ function BookForm({ answers, result }: { answers: Answers; result: Result }) {
       setError("Something went wrong booking that. Try once more.");
       return;
     }
-    setBooked(true);
+    window.location.assign(OUTLOOK_BOOK_URL);
   };
-
-  if (booked) {
-    return (
-      <div className="mt-8 rounded-xl border border-primary/40 bg-card p-5">
-        <p className="font-mono text-xs uppercase tracking-widest text-primary">Booked</p>
-        <h3 className="mt-2 text-2xl font-bold">15 minutes is on the list.</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          If you have last month's invoice, email it after to
-          g.pelaez@us.leaseweb.com. Do that on your own time, not on this iPad.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={submit} className="mt-10">
       <h3 className="text-2xl font-bold leading-snug tracking-tight">Book 15 min</h3>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Booth 801 this week, or after MSP Summit. A few things so the 15 minutes
-        is about your bill, not a fishing call.
+        Pick a slot on Gonzalo's calendar. We already have what you run from
+        the walk.
       </p>
 
-      <FieldGroup label="Who do you host with now?" value={host} options={BOOK_HOST_OPTIONS} onPick={setHost} />
       <FieldGroup label="Monthly infra bill" value={billBand} options={BOOK_BILL_BANDS} onPick={setBillBand} />
-      <FieldGroup label="What is eating the bill?" value={workload} options={BOOK_WORKLOADS} onPick={setWorkload} />
       <FieldGroup label="When" value={when} options={BOOK_WHEN_OPTIONS} onPick={setWhen} />
 
       <div className="mt-5 flex flex-col gap-3">

@@ -13,11 +13,11 @@ import {
 export const Route = createFileRoute("/your-bill")({
   head: () => ({
     meta: [
-      { title: "Your bill. First pass for Gonzalo" },
+      { title: "Stack Check. Your bill" },
       {
         name: "description",
         content:
-          "Drop last month's bill on your own time. First pass only. Gonzalo sends the real quote.",
+          "Drop last month's bill on your own time. First pass only. Gonzalo sends the real quote. MSP Orlando, booth 801.",
       },
     ],
   }),
