@@ -28,24 +28,45 @@ for (const file of files) {
 
 const hero = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
 const heroFn = hero.slice(hero.indexOf("function Hero"), hero.indexOf("function QuestionScreen"));
-for (const bad of ["50%", "$2,031", "$2031", "save up to", "Save $"]) {
+for (const bad of [
+  "50%",
+  "$2,031",
+  "$2031",
+  "save up to",
+  "Save $",
+  "IN+OUT",
+  "1 TB",
+  "1TB",
+  "interconnect",
+  "stopped",
+  "Reference",
+  "Savings",
+]) {
   if (heroFn.includes(bad)) {
     console.error(`hero leads with ${bad}`);
     failed = true;
   }
 }
-if (heroFn.includes("type=\"file\"") || hero.includes('kind: "hero"') && /function Hero[\s\S]*type="file"/.test(hero)) {
-  // file input must not appear in Hero
-}
-if (/function Hero[\s\S]*?function QuestionScreen/.test(hero) && /function Hero[\s\S]*type="file"[\s\S]*function QuestionScreen/.test(hero)) {
-  console.error("hero has a file input");
-  failed = true;
-}
-if (heroFn.includes("type=\"file\"")) {
-  console.error("hero has a file input");
+
+const booth = readFileSync(join(root, "src/routes/index.tsx"), "utf8");
+if (booth.includes('type="file"') || booth.includes("type='file'")) {
+  console.error("booth path has a file input");
   failed = true;
 }
 
+const uiFiles = [
+  join(root, "src/routes/index.tsx"),
+  join(root, "src/routes/your-bill.tsx"),
+];
+for (const file of uiFiles) {
+  const text = readFileSync(file, "utf8");
+  for (const bad of ["Savings Plan", "40-80", "10% off", "40%", "80%"]) {
+    if (text.includes(bad)) {
+      console.error(`${file} stacks extra save copy: ${bad}`);
+      failed = true;
+    }
+  }
+}
 const proof = JSON.parse(readFileSync(join(process.cwd(), "data/proof-cases.json"), "utf8"));
 const c = proof.cases[0];
 const base = c.baseline.lines.reduce((s, l) => s + l.monthlyUsd, 0);

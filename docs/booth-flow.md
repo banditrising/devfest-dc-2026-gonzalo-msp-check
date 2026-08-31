@@ -12,7 +12,7 @@ Do not lead with savings, 50% off, or $2,031 on the hero or first screen. Leadin
 
 ## Booth path `/`
 
-1. Hero. Pressure-test the stack. Custom leak language. Zero 50%. Zero $2,031. No file input.
+1. Hero. Pressure-test the stack. Short diagnosis. Zero 50%. Zero $2,031. No file input. No KB bullet list. Stopped instances, traffic units, and resell stay off the first screen.
 2. Six questions. Same walk. Not a brochure.
 3. Last screen, in this order:
    - Diagnosis (custom leak from their answers)

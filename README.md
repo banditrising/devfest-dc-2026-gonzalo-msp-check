@@ -23,8 +23,8 @@ See `docs/booth-flow.md`.
 
 ## Verified on live
 
-- First screen: no 50%, no $2,031, no file input. Diagnosis language only.
-- Last screen: leak, then placement (always-on left, Cloud Connect), then AWS $4,086 vs Leaseweb $2,055, then Book 15 min.
-- `/your-bill`: file drop, first pass categories, NEED MANUAL QUOTE, no fake save headline.
+- First screen: no 50%, no $2,031, no file input. Short diagnosis. Not a KB brochure.
+- Last screen: leak, then AWS $4,086 vs Leaseweb $2,055, then placement, then Book 15 min. One muted resell line.
+- `/your-bill`: file drop, first pass categories, NEED MANUAL QUOTE, same muted resell line. No fake save headline.
 
 Email to g.pelaez@us.leaseweb.com needs `RESEND_API_KEY` in the Lovable project secrets. Private storage already works without it.

@@ -183,10 +183,7 @@ function Hero({ onStart }: { onStart: () => void }) {
       <p className="mt-6 text-base leading-relaxed text-muted-foreground">
         60 seconds. I will tell you where the bill is leaking. Most MSPs cannot
         say which client, which model, or whether the GPU hour was training or
-        inference. What you stopped on Public Cloud still bills until it is
-        deleted. Egress they cannot name. Dedicated is IN+OUT. Public Cloud is
-        egress only, plus a 1 TB pool. That is how a good month still loses
-        money.
+        inference. That is how a good month still loses money.
       </p>
       <p className="mt-4 font-mono text-xs text-muted-foreground">
         MSP Summit Orlando. Booth 801. Sep 28-30.
@@ -328,6 +325,10 @@ function LastScreen({
       </div>
 
       <BookForm answers={answers} result={result} />
+
+      <p className="mt-6 font-mono text-[11px] leading-relaxed text-muted-foreground">
+        {RESELL_LINE}
+      </p>
     </div>
   );
 }
@@ -493,9 +494,6 @@ function BookForm({ answers, result }: { answers: Answers; result: Result }) {
       >
         {sending ? "Booking..." : "Book 15 min"}
       </button>
-      <p className="mt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
-        {RESELL_LINE}
-      </p>
     </form>
   );
 }
