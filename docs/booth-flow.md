@@ -1,0 +1,51 @@
+# Gonzalo MSP Check flow
+
+Live: https://stack-check.lovable.app
+
+Leaseweb. Gonzalo Pelaez, dedicated AM. MSP Summit Orlando, booth 801, Sep 28-30.
+
+Not Bandit Rising. No login. No PDF library. No fake customer name. No em dashes or en dashes in UI copy.
+
+## HARD LOCK
+
+Do not lead with savings, 50% off, or $2,031 on the hero or first screen. Leading with discount makes Leaseweb look cheap. The booth has to feel like a dev diagnosed their stack.
+
+## Booth path `/`
+
+1. Hero. Pressure-test the stack. Custom leak language. Zero 50%. Zero $2,031. No file input.
+2. Six questions. Same walk. Not a brochure.
+3. Last screen, in this order:
+   - Diagnosis (custom leak from their answers)
+   - Placement beat: always-on left (colo/dedicated). Peak on Leaseweb public cloud. Hyperscalers stay for what actually needs them via Cloud Connect. The leak is parking always-on on the high-cost side.
+   - Receipt, not headline: we ran a 5-server stack. AWS $4,086 vs Leaseweb $2,055. Save $2,031 (about 50%). Optional expand for CloudFront vs Multi-CDN, support, egress. Copy: this is what the math looked like on that stack. The appointment is to run it on yours.
+   - Book 15 min. Fields: host, bill band, workload, when (booth 801 or after the show), name, company, email.
+4. After book: if you have last month's invoice, email it after. Point at `/your-bill`. No uploader on this path.
+
+## After-email path `/your-bill`
+
+For the email Gonzalo sends after the booth. Do this on your own time.
+
+- Accept PDF, CSV, XLSX, PNG/JPG.
+- Store privately in Supabase bucket `bill-uploads`. Never a public bucket.
+- Email the file plus first-pass parse to g.pelaez@us.leaseweb.com.
+- Parse what you can: monthly total, provider, category totals.
+- Map only known AWS-ish lines to TCO SKUs. Everything else NEED MANUAL QUOTE.
+- Do not invent a precise Leaseweb quote from a mystery bill.
+- Do not hero a fake save %.
+- If the bill looks like the sample stack, you may show $4,086 vs $2,055 labeled as that stack, not theirs.
+- CTA: Gonzalo will send the quote.
+
+## Proof data
+
+`data/proof-cases.json` and `lovable-src/src/data/proof-cases.ts`.
+
+Add another TCO case as another object. Do not rewrite the flow.
+
+Why Leaseweb "save up to 50%" matches this TCO, not a slogan.
+
+## How done looks
+
+- First screen has zero 50% and zero $2,031.
+- Last screen has diagnosis, then proof, then Book 15 min.
+- Booth path has no file input.
+- `/your-bill` accepts a bill, emails Gonzalo, shows first-pass categories and NEED MANUAL QUOTE flags.
