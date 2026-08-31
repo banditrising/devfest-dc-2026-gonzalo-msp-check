@@ -76,6 +76,21 @@ if (!booth.includes("OUTLOOK_BOOK_URL")) {
   console.error("Book 15 min must open the Outlook Book with me URL");
   failed = true;
 }
+const bookFn = booth.slice(booth.indexOf("function BookForm"), booth.indexOf("function FieldGroup"));
+if (/<(input|textarea)\b/i.test(bookFn)) {
+  console.error("Book 15 min still has a text field");
+  failed = true;
+}
+for (const need of [
+  "You are booking Gonzalo Pelaez, dedicated AM",
+  "Prefer your phone?",
+  'to="/card"',
+]) {
+  if (!bookFn.includes(need)) {
+    console.error(`Book 15 min missing ${need}`);
+    failed = true;
+  }
+}
 
 const urls = readFileSync(join(root, "src/lib/stack-check.ts"), "utf8");
 if (!urls.includes("https://www.linkedin.com/in/gonzalorpelaez")) {

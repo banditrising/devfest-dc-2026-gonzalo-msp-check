@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -409,92 +409,68 @@ function ProofStrip() {
 function BookForm({ answers, result }: { answers: Answers; result: Result }) {
   const [billBand, setBillBand] = useState("");
   const [when, setWhen] = useState("");
-  const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
-  const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
-  const ready = billBand && when && name && company && email;
+  const ready = Boolean(billBand && when);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!ready) {
-      setError("Need bill band, when, name, company, and email.");
+      setError("Need the bill band and when.");
       return;
     }
     setSending(true);
     setError("");
     const qualifier = `bill=${billBand}; when=${when}`;
-    const { error: err } = await supabase.from("stack_check_submissions").insert({
-      role: answers.role,
-      location: answers.location,
-      pain: answers.pain,
-      unpredictable_cost: answers.unpredictableCost,
-      twelve_month_goal: answers.goal,
-      branch_answer: answers.branchAnswer,
-      archetype: result.archetype,
-      first_name: name,
-      work_email: email,
-      company,
-      linkedin: qualifier,
-    });
-    setSending(false);
-    if (err) {
-      setError("Something went wrong booking that. Try once more.");
-      return;
+    try {
+      await supabase.from("stack_check_submissions").insert({
+        role: answers.role,
+        location: answers.location,
+        pain: answers.pain,
+        unpredictable_cost: answers.unpredictableCost,
+        twelve_month_goal: answers.goal,
+        branch_answer: answers.branchAnswer,
+        archetype: result.archetype,
+        first_name: null,
+        work_email: null,
+        company: null,
+        linkedin: qualifier,
+        bill_band: billBand,
+        meet_when: when,
+      });
+    } catch {
+      // Outlook is the real lead. A missed row must not trap them on the iPad.
     }
     window.location.assign(OUTLOOK_BOOK_URL);
   };
 
   return (
     <form onSubmit={submit} className="mt-10">
-      <h3 className="text-2xl font-bold leading-snug tracking-tight">Book 15 min</h3>
+      <h3 className="text-2xl font-bold leading-snug tracking-tight">Book 15 min.</h3>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Pick a slot on Gonzalo's calendar. We already have what you run from
-        the walk.
+        You are booking Gonzalo Pelaez, dedicated AM. Next screen is his
+        calendar. We already have your stack from the walk.
       </p>
 
       <FieldGroup label="Monthly infra bill" value={billBand} options={BOOK_BILL_BANDS} onPick={setBillBand} />
       <FieldGroup label="When" value={when} options={BOOK_WHEN_OPTIONS} onPick={setWhen} />
 
-      <div className="mt-5 flex flex-col gap-3">
-        <input
-          className="field-input"
-          placeholder="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          autoComplete="name"
-          required
-        />
-        <input
-          className="field-input"
-          placeholder="Company"
-          value={company}
-          onChange={(e) => setCompany(e.target.value)}
-          autoComplete="organization"
-          required
-        />
-        <input
-          className="field-input"
-          type="email"
-          placeholder="Work email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          autoComplete="email"
-          required
-        />
-      </div>
-
       {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
 
       <button
         type="submit"
-        disabled={sending}
+        disabled={sending || !ready}
         className="mt-6 inline-flex h-14 w-full items-center justify-center rounded-xl bg-primary text-lg font-bold text-primary-foreground transition-transform active:scale-[0.98] disabled:opacity-60"
       >
         {sending ? "Booking..." : "Book 15 min"}
       </button>
+
+      <p className="mt-4 text-sm text-muted-foreground">
+        <Link to="/card" className="underline underline-offset-2 hover:text-foreground">
+          Prefer your phone?
+        </Link>
+      </p>
     </form>
   );
 }
