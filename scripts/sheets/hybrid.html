@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Hybrid building blocks</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap");
+    html, body { margin: 0; }
+    body {
+      width: 1920px;
+      height: 1080px;
+      background: #fff;
+      color: #0b1f4d;
+      font-family: "Open Sans", sans-serif;
+      box-sizing: border-box;
+      padding: 36px 48px 28px;
+    }
+    h1 {
+      margin: 0;
+      font-family: Montserrat, sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 8px 0 22px;
+      font-family: Montserrat, sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: #1a4a9c;
+    }
+    .stage {
+      border: 2px solid #0b1f4d;
+      border-radius: 6px;
+      padding: 18px 16px 14px;
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.15fr 0.85fr 0.85fr 1.05fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .col { display: flex; flex-direction: column; gap: 8px; }
+    .cap {
+      min-height: 92px;
+      background: #eceff3;
+      border-radius: 4px;
+      padding: 10px 10px;
+      font-size: 13px;
+      color: #334;
+    }
+    .cap b { display: block; font-family: Montserrat, sans-serif; font-size: 14px; color: #0b1f4d; margin-bottom: 4px; }
+    .pillar {
+      background: #0b1f4d;
+      color: #fff;
+      border-radius: 4px;
+      min-height: 290px;
+      padding: 16px 12px;
+    }
+    .pillar h2 {
+      margin: 0 0 10px;
+      font-family: Montserrat, sans-serif;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .pillar p { margin: 0; font-size: 14px; line-height: 1.35; color: #dce6f7; }
+    .add {
+      background: #eceff3;
+      border-radius: 4px;
+      padding: 10px;
+      min-height: 88px;
+      font-size: 13px;
+    }
+    .add b { display: block; font-family: Montserrat, sans-serif; color: #0b1f4d; margin-bottom: 4px; }
+    .orange {
+      background: #f36c21;
+      color: #fff;
+      border-radius: 4px;
+      padding: 12px;
+      min-height: 110px;
+    }
+    .orange b { display: block; font-family: Montserrat, sans-serif; margin-bottom: 6px; }
+    .hyper {
+      border: 2px solid #0b1f4d;
+      border-radius: 6px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hyper span {
+      display: block;
+      text-align: center;
+      font-family: Montserrat, sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: #0b1f4d;
+    }
+    .net {
+      margin-top: 10px;
+      background: #0b1f4d;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 8px 12px;
+      text-align: center;
+      font-family: Montserrat, sans-serif;
+    }
+    .arrow {
+      margin-top: 16px;
+      height: 54px;
+      background: linear-gradient(90deg, #f7a866 0%, #f36c21 100%);
+      clip-path: polygon(0 18%, 93% 18%, 93% 0, 100% 50%, 93% 100%, 93% 82%, 0 82%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px 0 18px;
+      color: #fff;
+      font-family: Montserrat, sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+    .foot {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      color: #667;
+      font-size: 13px;
+    }
+    .brand { font-family: Montserrat, sans-serif; font-weight: 800; color: #0b1f4d; }
+  </style>
+</head>
+<body>
+  <h1>Strengthen our hybrid cloud building blocks</h1>
+  <div class="sub">VMWARE PINNACLE PARTNER</div>
+  <div class="stage">
+    <div class="pillars">
+      <div class="col">
+        <div class="cap"></div>
+        <div class="pillar">
+          <h2>Colocation</h2>
+          <p>Secure data center space, power, cooling and connectivity.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="cap"><b>GPUs</b>GPU cards to enhance server performance.</div>
+        <div class="pillar">
+          <h2>Dedicated Servers</h2>
+          <p>High performance predictable workloads run here.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="cap"><b>Kubernetes</b>Managed container orchestration.</div>
+        <div class="pillar">
+          <h2>Public Cloud</h2>
+          <p>Base, flexible and peak workloads run here.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="cap"><b>Broadcom Pinnacle</b>VMware Cloud Service Provider (VCSP).</div>
+        <div class="pillar">
+          <h2>Private Cloud</h2>
+          <p>Flexible, cost-effective, customizable and dedicated private cloud workloads.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="add"><b>Object Storage</b>Large, low cost.</div>
+        <div class="add"><b>Acronis Backup</b></div>
+        <div class="add"><b>File / Block</b></div>
+      </div>
+      <div class="col">
+        <div class="add"><b>CDN</b>Content delivery.</div>
+        <div class="orange"><b>Leaseweb Cloud Connect</b>Private secure connection to integrate hyperscaler services.</div>
+      </div>
+      <div class="hyper">
+        <span>AWS</span>
+        <span>Google Cloud</span>
+        <span>Microsoft Azure</span>
+      </div>
+    </div>
+    <div class="net">GLOBAL PRIVATE NETWORK: PRIVATE CONNECTIVITY BETWEEN LOCATIONS AND APPLICATIONS RUNNING ON MULTIPLE CLOUDS.</div>
+  </div>
+  <div class="arrow"><span>LOW COMPUTE COSTS</span><span>HIGH COMPUTE COSTS</span></div>
+  <div class="foot">
+    <div>2026 Leaseweb. Reliable cloud.</div>
+    <div class="brand">leaseweb</div>
+  </div>
+</body>
+</html>
