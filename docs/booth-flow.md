@@ -16,8 +16,8 @@ Do not lead with savings, 50% off, or $2,031 on the hero or first screen. Leadin
 2. Six questions. Same walk. Not a brochure.
 3. Last screen, in this order:
    - Diagnosis (custom leak from their answers)
-   - Placement beat: always-on left (colo/dedicated). Peak on Leaseweb public cloud. Hyperscalers stay for what actually needs them via Cloud Connect. The leak is parking always-on on the high-cost side.
    - Receipt, not headline: we ran a 5-server stack. AWS $4,086 vs Leaseweb $2,055. Save $2,031 (about 50%). Optional expand for CloudFront vs Multi-CDN, support, egress. Copy: this is what the math looked like on that stack. The appointment is to run it on yours.
+   - Placement knife under the dollars (not a slide dump): always-on / predictable left (colo, dedicated, low compute cost). Peak / flexible on Leaseweb Public Cloud. Private Cloud (VMware, Pinnacle / VCSP) when they need dedicated private. Hyperscalers stay for what actually needs them, via Cloud Connect on the global private network. The leak is parking always-on on the high-cost right side of that arrow.
    - Book 15 min. Fields: host, bill band, workload, when (booth 801 or after the show), name, company, email.
 4. After book: if you have last month's invoice, email it after. Point at `/your-bill`. No uploader on this path.
 

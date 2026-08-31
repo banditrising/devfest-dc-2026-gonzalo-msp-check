@@ -294,8 +294,10 @@ export function getMoneyLines(a: Answers): MoneyLines {
 }
 
 export const PLACEMENT_BEAT = {
-  title: "Where the work belongs",
-  body: "Always-on belongs left. Colo or dedicated. Peak and burst sit on Leaseweb public cloud. Hyperscalers stay for the pieces that actually need them, through Cloud Connect, so that traffic is not sitting on the public egress meter. The leak is parking always-on on the high-cost side.",
+  title: "Where it belongs",
+  body: "Always-on and predictable belongs left. Colo, dedicated, low compute cost. Peak and flexible sit on Leaseweb Public Cloud. Private Cloud (VMware, Pinnacle / VCSP) when they need dedicated private. Hyperscalers (AWS, GCP, Azure) stay for what actually needs them, via Cloud Connect on the global private network.",
+  punch:
+    "The leak is parking always-on on the high-cost right side of that arrow.",
 };
 
 export const BOOK_HOST_OPTIONS = ["AWS", "Azure", "GCP", "colo", "mix"] as const;

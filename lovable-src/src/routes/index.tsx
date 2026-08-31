@@ -288,14 +288,17 @@ function LastScreen({
         ))}
       </div>
 
+      <ProofStrip />
+
       <div className="mt-6 rounded-xl border border-border bg-card p-4">
         <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
           {PLACEMENT_BEAT.title}
         </p>
         <p className="text-sm leading-relaxed text-foreground">{PLACEMENT_BEAT.body}</p>
+        <p className="mt-3 text-sm font-semibold leading-relaxed text-foreground">
+          {PLACEMENT_BEAT.punch}
+        </p>
       </div>
-
-      <ProofStrip />
 
       <div className="mt-8 rounded-xl border border-border bg-card p-4">
         <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
