@@ -44,7 +44,7 @@ export interface ProofCase {
 export const FIVE_SERVER_STACK: ProofCase = {
   id: "five-server-stack",
   customerName: null,
-  weRanThis: "We already ran this 5-server stack.",
+  weRanThis: "Sample quote. Leaseweb Public Cloud vs AWS, monthly. Not five dedicated servers. Not your bill.",
   receiptLine:
     "This is what the math looked like on that stack. The 15 minutes is to run it on yours.",
   baseline: {

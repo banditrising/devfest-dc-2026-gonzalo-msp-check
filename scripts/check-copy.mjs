@@ -155,6 +155,25 @@ if (c.customerName !== null) {
   console.error("customerName must be null");
   failed = true;
 }
+if (
+  c.weRanThis !==
+  "Sample quote. Leaseweb Public Cloud vs AWS, monthly. Not five dedicated servers. Not your bill."
+) {
+  console.error(`weRanThis is ${JSON.stringify(c.weRanThis)}`);
+  failed = true;
+}
+if (
+  c.receiptLine !==
+  "This is what the math looked like on that stack. The 15 minutes is to run it on yours."
+) {
+  console.error(`receiptLine drifted: ${JSON.stringify(c.receiptLine)}`);
+  failed = true;
+}
+const proofTs = readFileSync(join(root, "src/data/proof-cases.ts"), "utf8");
+if (/5-server stack|5 server stack/i.test(c.weRanThis) || /5-server stack|5 server stack/i.test(proofTs.split("receiptLine")[0])) {
+  console.error("receipt still sounds like a 5-server / 5 dedi package");
+  failed = true;
+}
 
 if (failed) process.exit(1);
 console.log("copy and proof checks passed");
