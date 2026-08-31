@@ -49,3 +49,5 @@ Why Leaseweb "save up to 50%" matches this TCO, not a slogan.
 - Last screen has diagnosis, then proof, then Book 15 min.
 - Booth path has no file input.
 - `/your-bill` accepts a bill, emails Gonzalo, shows first-pass categories and NEED MANUAL QUOTE flags.
+
+Email to Gonzalo is on when `RESEND_API_KEY` is set in Lovable Cloud secrets. The private `bill-uploads` bucket and `bill_submissions` row still land without it.

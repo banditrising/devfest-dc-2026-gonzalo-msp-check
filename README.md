@@ -20,3 +20,11 @@ The first screen does not say 50%, $2,031, or save money. Every colo booth yells
 Proof lives in `data/proof-cases.json` so another TCO can be added later without rewriting the walk.
 
 See `docs/booth-flow.md`.
+
+## Verified on live
+
+- First screen: no 50%, no $2,031, no file input. Diagnosis language only.
+- Last screen: leak, then placement (always-on left, Cloud Connect), then AWS $4,086 vs Leaseweb $2,055, then Book 15 min.
+- `/your-bill`: file drop, first pass categories, NEED MANUAL QUOTE, no fake save headline.
+
+Email to g.pelaez@us.leaseweb.com needs `RESEND_API_KEY` in the Lovable project secrets. Private storage already works without it.
